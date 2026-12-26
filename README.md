@@ -1,6 +1,8 @@
 # babicean.com
 
-Brendon Babicean's portfolio. A static [Astro](https://astro.build) site deployed to Cloudflare (Workers static assets). About 4 KB of JavaScript reaches the browser: the theme toggle, the footer clock, copy-email and the nav highlight. Everything else is HTML and CSS.
+Brendon Babicean's portfolio. A static [Astro](https://astro.build) site deployed to Cloudflare (Workers static assets). The first screen arrives as HTML and CSS. A small amount of JavaScript handles the theme, clock, carousel, contact button and navigation.
+
+[How the site loads, what changed and how to test it](PERFORMANCE.md)
 
 ## Run it
 
