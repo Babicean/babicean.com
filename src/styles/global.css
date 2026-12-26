@@ -540,6 +540,8 @@ button:focus-visible {
 }
 
 .phone-stage {
+  /* Each breakpoint fixes the height, so skipping offscreen work reserves the same space. */
+  content-visibility: auto;
   display: flex;
   justify-content: center;
   align-items: center;
