@@ -10,7 +10,7 @@ import { meta } from '../lib/meta';
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  /** Eager-load the first project's images; lazy-load the rest. */
+  /** Give the first project's centre screen a head start. */
   priority?: boolean;
 }
 
@@ -36,9 +36,11 @@ const loading = priority ? 'eager' : 'lazy';
             <Image
               src={screen.src}
               alt={screen.alt}
-              widths={[240, 420, 630]}
-              sizes="(max-width: 480px) 120px, (max-width: 760px) 152px, 208px"
-              loading={loading}
+              widths={[112, 140, 160, 196, 224, 280, 320, 336, 368, 392, 420, 480, 552, 588]}
+              sizes="(max-width: 480px) 112px, (max-width: 760px) 140px, (max-width: 1000px) 160px, (min-width: 1450px) 196px, 184px"
+              loading={i === Math.floor(phones.length / 2) ? loading : 'lazy'}
+              fetchpriority={priority && i === Math.floor(phones.length / 2) ? 'auto' : 'low'}
+              decoding="async"
               class={`device device-${phones.length === 1 ? 1 : i}`}
             />
           ))}

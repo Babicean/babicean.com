@@ -59,6 +59,7 @@ const person = {
         ></script>
       )
     }
+    {home && <script type="speculationrules" is:inline set:html={'{"prerender":[{"source":"document","where":{"selector_matches":"a[data-warm-project]"},"eagerness":"immediate"}]}'}></script>}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -107,6 +108,45 @@ const person = {
         const link = (event.target as Element | null)?.closest('a');
         link?.focus({ preventScroll: true });
       });
+
+      // Only prepare a real project page after a visitor shows interest.
+      const projectLinks = document.querySelectorAll<HTMLAnchorElement>('a[href="/projects/tally/"]');
+      let warmed = false;
+      const prepare = (link: HTMLAnchorElement, hover: boolean) => {
+        if (warmed || document.hidden || document.readyState !== 'complete') return;
+        const connection = (navigator as Navigator & {
+          connection?: { saveData?: boolean; effectiveType?: string; downlink?: number };
+        }).connection;
+        if (connection?.saveData || (connection?.effectiveType && connection.effectiveType !== '4g')
+            || (connection?.downlink ?? Infinity) < 3) return;
+        warmed = true;
+        if (hover && (connection?.downlink ?? 0) >= 6 &&
+            HTMLScriptElement.supports?.('speculationrules')) {
+          // The CSP-authorised rule only matches this one link, after a deliberate hover.
+          link.dataset.warmProject = '';
+        } else {
+          const hint = document.createElement('link');
+          hint.rel = 'prefetch';
+          hint.href = link.href;
+          hint.fetchPriority = 'low';
+          document.head.append(hint);
+        }
+      };
+      for (const link of projectLinks) {
+        let dwell: number;
+        link.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse' && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            dwell = window.setTimeout(() => prepare(link, true), 300);
+          }
+        });
+        link.addEventListener('pointerleave', () => window.clearTimeout(dwell));
+        link.addEventListener('focus', () => {
+          if (link.matches(':focus-visible')) prepare(link, false);
+        });
+        link.addEventListener('pointerdown', (event) => {
+          if (event.isPrimary && event.button === 0) prepare(link, false);
+        }, { passive: true });
+      }
 
       // Highlight the nav item for the section in view.
       const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-links a')].filter(

@@ -29,8 +29,10 @@ const { screens, label, frame = 'phone' } = Astro.props;
               <Image
                 src={screen.src}
                 alt={screen.alt}
-                widths={[280, 560, 840]}
-                sizes="280px"
+                widths={[240, 248, 480, 496, 720, 744]}
+                sizes="(max-width: 720px) 240px, 248px"
+                fetchpriority={i === 0 ? 'auto' : 'low'}
+                decoding="async"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 class="screen"
               />
@@ -93,8 +95,13 @@ const { screens, label, frame = 'phone' } = Astro.props;
     const count = controls.querySelector<HTMLElement>('[data-count]')!;
 
     const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
-    const go = (dir: number) =>
-      track.scrollBy({ left: dir * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    const go = (dir: number) => {
+      // An absolute target avoids WebKit snapping past the intended neighbour.
+      const stride = step();
+      if (!stride) return;
+      const index = Math.round(track.scrollLeft / stride);
+      track.scrollTo({ left: (index + dir) * stride, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
 
     let frame = 0;
     const update = () => {
