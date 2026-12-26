@@ -29,8 +29,10 @@ const { screens, label, frame = 'phone' } = Astro.props;
               <Image
                 src={screen.src}
                 alt={screen.alt}
-                widths={[280, 560, 840]}
-                sizes="280px"
+                widths={[240, 248, 480, 496, 720, 744]}
+                sizes="(max-width: 720px) 240px, 248px"
+                fetchpriority={i === 0 ? 'auto' : 'low'}
+                decoding="async"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 class="screen"
               />

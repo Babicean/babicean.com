@@ -45,10 +45,12 @@ import { site } from '../site';
       hourCycle: 'h23',
     });
 
+    let timer: number | undefined;
+    let nearby = false;
     const tick = () => {
       const now = new Date();
-      const get = (type: string) =>
-        Number(parts.formatToParts(now).find((p) => p.type === type)?.value ?? 0);
+      const fields = parts.formatToParts(now);
+      const get = (type: string) => Number(fields.find((p) => p.type === type)?.value ?? 0);
       const h = get('hour') % 12;
       const m = get('minute');
       const s = get('second');
@@ -60,10 +62,26 @@ import { site } from '../site';
       timeEl.dateTime = now.toISOString();
 
       // Wake on the next whole second so the hand ticks in time with real clocks.
-      window.setTimeout(tick, 1000 - (now.getTime() % 1000));
+      timer = window.setTimeout(tick, 1000 - (now.getTime() % 1000));
     };
 
-    tick();
-    clock.hidden = false;
+    const sync = () => {
+      window.clearTimeout(timer);
+      if (nearby && !document.hidden) {
+        tick();
+        clock.hidden = false;
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      // Observe the footer because the clock itself starts out hidden.
+      new IntersectionObserver(([entry]) => {
+        nearby = entry.isIntersecting;
+        sync();
+      }, { rootMargin: '240px' }).observe(clock.parentElement!);
+    } else {
+      nearby = true;
+      sync();
+    }
+    document.addEventListener('visibilitychange', sync);
   }
 </script>
