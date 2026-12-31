@@ -206,16 +206,6 @@ button:focus-visible {
   font-size: var(--t-meta);
 }
 
-.status-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: var(--s-2);
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: 0.15em;
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -409,7 +399,7 @@ button:focus-visible {
 /* Homepage: the intro sentence is the headline. */
 .hero h1.hero-intro {
   max-width: 21em;
-  margin: var(--s-5) 0 0;
+  margin: 0;
   font-size: clamp(28px, 3.4vw, 44px);
   line-height: 1.2;
   letter-spacing: -0.03em;

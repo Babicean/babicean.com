@@ -66,7 +66,7 @@ Routine calls, newest design first. Change any of them.
 **v2 (Oct 2026): the beta design, tightened.** The previous "Index" design is on the `archive/v1-index` branch.
 
 - **Order: brief intro, then work, then the longer About,** so visitors see evidence first. The hero sentence is the About most people read.
-- **No slogan (Nov 2026).** "Useful software. Safer systems." was cut too, so the intro sentence is now the `<h1>`. The eyebrow reads "AI student developer". Section headings are plain labels (Work, About…) instead of taglines.
+- **No slogan (Nov 2026).** "Useful software. Safer systems." was cut too, so the intro sentence is now the `<h1>`. The label above it ("AI student developer · Brisbane") was removed in Dec 2026: it repeated the intro. Section headings are plain labels (Work, About…) instead of taglines.
 - **No section or list numbers (Nov 2026).** It's one page, not chapters; the numbers added nothing. Same on project pages and screenshot captions.
 - **Cut from the beta:** the orbit graphic panel, four taglines, filler lines ("Small, steady steps…", "Curious about what comes next"), the "On the horizon" card, and the repeated QUT/degree lines (now once in the hero, once in full in the sidebar).
 - **Bugs fixed from the beta:** "thinkabout" on phones (hidden line break), an arrow on "Brisbane, Australia" that wasn't a link, the missing security headers.
@@ -85,7 +85,7 @@ Routine calls, newest design first. Change any of them.
 - **Contact shows dev.babicean@gmail.com for now.** hello@babicean.com would bounce until Email Routing exists. One line to switch.
 - **Fonts are self-hosted** (Fontsource): no third-party font requests.
 - **Scripts and styles never inline** (`inlineStylesheets: 'never'`, `assetsInlineLimit: 0`), so the CSP needs no `'unsafe-inline'`.
-- **Metadata separates with a middle dot** ("AI student developer · Brisbane"), enforced by `src/lib/meta.ts`.
+- **Metadata separates with a middle dot** ("Brisbane · Australia"), enforced by `src/lib/meta.ts`.
 - **Footer: "Growth mindset" left, live Brisbane clock right.** The clock stays hidden if JavaScript is off.
 - **The last link you clicked keeps the accent colour** (`:focus`, plus a 3-line script so Safari matches Chrome).
 - **Project screenshots are real**, status bars painted out. The project page shows them side by side on desktop and as a swipe row on phones.
