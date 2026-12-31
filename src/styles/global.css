@@ -406,7 +406,8 @@ button:focus-visible {
 }
 
 .hero-description {
-  max-width: 34em;
+  max-width: 40em;
+  text-wrap: pretty;
   margin: var(--s-4) 0 0;
   font-size: var(--t-lead);
   line-height: 1.7;
@@ -576,15 +577,24 @@ button:focus-visible {
   transform: translateY(20px) rotate(7deg);
 }
 
-/* Web apps: one browser window, centred. */
+/* Web apps: one browser window in front, up to two fanned out behind it.
+   Same heights as .phone-stage, so every project card lines up. */
 .browser-stage {
-  display: flex;
-  justify-content: center;
-  padding: var(--s-6) 0 var(--s-2);
+  --window-w: 476px;
+  --fan-x: 52%;
+
+  position: relative;
+  height: 404px;
+  /* Run to the card's edges, so the back windows are cut by the card itself. */
+  margin-inline: calc(-1 * var(--s-6));
 }
 
 .browser-window {
-  width: min(680px, 100%);
+  position: absolute;
+  z-index: 1;
+  top: var(--s-5);
+  left: calc(50% - var(--window-w) / 2);
+  width: var(--window-w);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -593,8 +603,29 @@ button:focus-visible {
   transition: transform 0.35s;
 }
 
-.project-visual:hover .browser-window {
+.window-1,
+.window-2 {
+  z-index: 0;
+}
+
+.window-1 {
+  transform: translate(calc(-1 * var(--fan-x)), 12px) rotate(-4deg) scale(0.82);
+}
+
+.window-2 {
+  transform: translate(var(--fan-x), 12px) rotate(4deg) scale(0.82);
+}
+
+.project-visual:hover .window-0 {
   transform: translateY(-4px);
+}
+
+.project-visual:hover .window-1 {
+  transform: translate(calc(-1 * var(--fan-x) - 6px), 8px) rotate(-5deg) scale(0.82);
+}
+
+.project-visual:hover .window-2 {
+  transform: translate(calc(var(--fan-x) + 6px), 8px) rotate(5deg) scale(0.82);
 }
 
 .browser-bar {
@@ -658,6 +689,7 @@ button:focus-visible {
 }
 
 .project-summary > p {
+  text-wrap: pretty;
   max-width: 36em;
   margin: 0 0 var(--s-4);
   line-height: 1.7;
@@ -690,6 +722,12 @@ button:focus-visible {
   .phone-stage .device {
     width: 208px;
   }
+
+  .browser-stage {
+    --window-w: 512px;
+
+    height: 432px;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -700,6 +738,12 @@ button:focus-visible {
 
   .phone-stage .device {
     width: 172px;
+  }
+
+  .browser-stage {
+    --window-w: 416px;
+
+    height: 360px;
   }
 
   .project-information {
@@ -720,6 +764,13 @@ button:focus-visible {
 
   .phone-stage .device {
     width: 152px;
+  }
+
+  .browser-stage {
+    --window-w: 364px;
+
+    height: 320px;
+    margin-inline: calc(-1 * var(--s-4));
   }
 
   .project-information {
@@ -754,6 +805,27 @@ button:focus-visible {
     width: 120px;
     border-width: 4px;
     border-radius: 18px;
+  }
+
+  .browser-stage {
+    --window-w: 288px;
+    --fan-x: 28%;
+
+    height: 264px;
+  }
+
+  .browser-window {
+    top: var(--s-4);
+  }
+
+  .browser-bar {
+    gap: 5px;
+    padding: 8px 10px;
+  }
+
+  .browser-bar i {
+    width: 7px;
+    height: 7px;
   }
 
   .phone-stage .device-0 {

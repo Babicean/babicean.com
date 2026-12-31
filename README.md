@@ -17,7 +17,7 @@ npm run deploy    # build + wrangler deploy (normally Cloudflare builds on push 
 
 1. Copy `src/content/projects/ai-chatbot-guardrails.md` to `src/content/projects/<slug>.md`.
 2. Fill in the frontmatter. The schema in `src/content.config.ts` validates it at build time, so a missing field fails the build instead of shipping a broken page.
-3. Put screenshots next to the file and list them under `screens:`. `frame: phone` gives three tilted phones on the homepage card; `frame: browser` gives a browser window.
+3. Put screenshots next to the file and list them under `screens:`. `frame: phone` gives three tilted phones on the homepage card; `frame: browser` gives three overlapping browser windows, with the first screenshot in front.
 4. Write the case study in Markdown. Every `## Heading` becomes its own section on the project page.
 5. Set `draft: false` to publish. `order` sets homepage position (lower comes first).
 
@@ -62,6 +62,12 @@ Planned content, in priority order. Rule for anything that goes on the site: rea
 ## Decision log
 
 Routine calls, newest design first. Change any of them.
+
+**Dec 2026:**
+
+- **Personal Design Systems leads Work, Tally is second.** The mock banking app takes the top spot when it's working.
+- **Its card shows one sample app in three styles,** because the same screen looking different is the whole idea. The screenshots are real captures from design.babicean.com. The stage is the same height as Tally's, so the cards line up.
+- **`website:` in a project's frontmatter** adds a "Visit the site" button to its page.
 
 **v2 (Oct 2026): the beta design, tightened.** The previous "Index" design is on the `archive/v1-index` branch.
 

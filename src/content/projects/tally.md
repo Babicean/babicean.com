@@ -11,7 +11,7 @@ kind: Personal project
 badge: In beta
 icon: ./tally-icon.svg
 source: https://github.com/Babicean/Tally
-order: 1
+order: 2
 screens:
   - src: ./tally-screens/welcome.jpg
     caption: Welcome

@@ -33,8 +33,15 @@ const facts = [
       <p class="detail-intro">{data.tagline}</p>
       <div class="hero-actions">
         {
+          data.website && (
+            <a class="button" href={data.website} rel="noopener">
+              Visit the site <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+        {
           data.source && (
-            <a class="button" href={data.source} rel="noopener">
+            <a class={data.website ? 'text-link' : 'button'} href={data.source} rel="noopener">
               View the source <span aria-hidden="true">↗</span>
             </a>
           )

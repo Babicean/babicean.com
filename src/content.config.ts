@@ -30,6 +30,8 @@ const projects = defineCollection({
     icon: image().optional(),
     /** Repository link; becomes the button at the top of the project page. */
     source: z.string().url().optional(),
+    /** Live site; also a button at the top of the project page. */
+    website: z.string().url().optional(),
     /** Lower numbers come first on the homepage. */
     order: z.number().default(100),
     /** true = not listed and no page built. Work in progress stays here. */

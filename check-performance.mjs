@@ -16,13 +16,19 @@ assert(!tally.includes('type="speculationrules"'));
 const person = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
 assert.equal(person['@type'], 'Person');
 assert.equal(person.url, 'https://babicean.com/');
-for (const [html, cssWidth] of [[home,112],[tally,240]]) {
-  const phones = [...html.matchAll(/<img [^>]*srcset="[^"]*"[^>]*>/g)].map(m => m[0]);
-  assert(phones.length >= 3);
-  assert.equal(phones.slice(0,3).filter(tag => tag.includes('loading="eager"')).length, 1);
-  for (const tag of phones.slice(0,3)) {
+const images = html => [...html.matchAll(/<img [^>]*srcset="[^"]*"[^>]*>/g)].map(m => m[0]);
+const eager = tags => tags.filter(tag => tag.includes('loading="eager"')).length;
+// Only the first project's front screenshot loads eagerly on the homepage.
+assert.equal(eager(images(home)), 1);
+assert.equal(eager(images(home).slice(0,1)), 1);
+assert.equal(eager(images(tally)), 1);
+const homeWindows = images(home).filter(tag => !tag.includes('class="device'));
+const homePhones = images(home).filter(tag => tag.includes('class="device'));
+for (const [screens, cssWidth] of [[homeWindows,286],[homePhones,112],[images(tally),240]]) {
+  assert(screens.length >= 3);
+  for (const tag of screens.slice(0,3)) {
     assert(tag.includes(cssWidth + 'px') && tag.includes(' ' + cssWidth * 3 + 'w'));
     assert(tag.includes('width=') && tag.includes('height=') && tag.includes('alt='));
   }
 }
-console.log('Checked the CSP, Person metadata and responsive Tally image markup.');
+console.log('Checked the CSP, Person metadata and responsive image markup.');

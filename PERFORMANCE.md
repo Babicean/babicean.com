@@ -6,7 +6,7 @@ The [homepage](https://babicean.com/) starts as a complete HTML document. Astro 
 
 | Where to look | What it does | Why it helps |
 | --- | --- | --- |
-| [ProjectShowcase.astro](src/components/ProjectShowcase.astro) | Requests the centre phone immediately. The other two get native lazy loading and low priority. | The browser can put text and the main screenshot ahead of decorative work. A nearby lazy image may still download immediately. |
+| [ProjectShowcase.astro](src/components/ProjectShowcase.astro) | Requests the first project's front screenshot immediately. The rest get native lazy loading and low priority. | The browser can put text and the main screenshot ahead of decorative work. A nearby lazy image may still download immediately. |
 | [ScreenCarousel.astro](src/components/ScreenCarousel.astro) | Uses the real 240–248 pixel image slots and keeps the first slide eager. Calculates an absolute position for each arrow press. | Avoids excess pixels. Fixes a WebKit case where a relative scroll skipped screen 2. Swiping and keyboard scrolling still use CSS snap. |
 | [global.css](src/styles/global.css) | Adds `content-visibility: auto` to the phone stage. Each layout already sets its height. | The browser can skip offscreen layout and paint without moving the page when the phones appear. |
 | [Footer.astro](src/components/Footer.astro) | An `IntersectionObserver` watches the footer. The clock ticks within 240 pixels of the screen and stops in a hidden tab. | A visitor reading the top of the page no longer pays for a clock update every second. It reads Brisbane time again when it resumes. |

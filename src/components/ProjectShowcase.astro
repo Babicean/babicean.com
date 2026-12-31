@@ -1,7 +1,7 @@
 ---
 /**
  * One project on the homepage: a visual card (three tilted phones for apps,
- * a browser window for web apps) and the details underneath. Everything comes
+ * up to three overlapping browser windows for web apps) and the details underneath. Everything comes
  * from the project's Markdown frontmatter.
  */
 import type { CollectionEntry } from 'astro:content';
@@ -18,6 +18,8 @@ const { project, priority = false } = Astro.props;
 const { data } = project;
 const href = `/projects/${project.id}/`;
 const phones = data.screens.slice(0, 3);
+// Web apps: the first screen sits in front, the next two fan out behind it.
+const windows = data.screens.slice(0, 3);
 const loading = priority ? 'eager' : 'lazy';
 ---
 
@@ -49,22 +51,26 @@ const loading = priority ? 'eager' : 'lazy';
     }
 
     {
-      data.frame === 'browser' && data.screens[0] && (
+      data.frame === 'browser' && windows.length > 0 && (
         <div class="browser-stage">
-          <div class="browser-window">
-            <div class="browser-bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
+          {windows.map((screen, i) => (
+            <div class={`browser-window window-${i}`}>
+              <div class="browser-bar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+              <Image
+                src={screen.src}
+                alt={screen.alt}
+                widths={[286, 362, 414, 474, 510, 572, 724, 858, 948, 1020, 1422]}
+                sizes="(max-width: 480px) 286px, (max-width: 760px) 362px, (max-width: 1000px) 414px, (min-width: 1450px) 510px, 474px"
+                loading={i === 0 ? loading : 'lazy'}
+                fetchpriority={priority && i === 0 ? 'auto' : 'low'}
+                decoding="async"
+              />
             </div>
-            <Image
-              src={data.screens[0].src}
-              alt={data.screens[0].alt}
-              widths={[680, 1360]}
-              sizes="(max-width: 760px) 90vw, 680px"
-              loading={loading}
-            />
-          </div>
+          ))}
         </div>
       )
     }
