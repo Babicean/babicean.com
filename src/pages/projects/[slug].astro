@@ -20,7 +20,7 @@ const facts = [
   { label: 'Year', value: String(data.year) },
   { label: 'Role', value: data.role },
   { label: 'Built with', value: meta(data.stack) },
-  { label: 'Platforms', value: meta(data.platforms) },
+  { label: 'Platforms', value: data.platforms.join('/') },
 ].filter((fact) => fact.value);
 ---
 

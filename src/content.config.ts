@@ -16,7 +16,7 @@ const projects = defineCollection({
     /** The line under the title on the homepage. */
     summary: z.string(),
     year: z.number().int(),
-    /** Shown on the homepage row, joined with middle dots. */
+    /** Shown on the homepage card and project page, joined with a slash: iOS/Android. */
     platforms: z.array(z.string()).default([]),
     role: z.string(),
     /** Joined with middle dots on the project page. */

@@ -67,6 +67,8 @@ Routine calls, newest design first. Change any of them.
 
 - **Personal Design Systems leads Work, Tally is second.** The mock banking app takes the top spot when it's working.
 - **Its card shows one sample app in three styles,** because the same screen looking different is the whole idea. The screenshots are real captures from design.babicean.com. The stage is the same height as Tally's, so the cards line up.
+- **No tech tags on the homepage cards.** What a project is built with is on its own page, under "Built with".
+- **The Uber line is gone from About.** It's a portfolio, not a life story.
 - **`website:` in a project's frontmatter** adds a "Visit the site" button to its page.
 
 **v2 (Oct 2026): the beta design, tightened.** The previous "Index" design is on the `archive/v1-index` branch.
@@ -91,7 +93,7 @@ Routine calls, newest design first. Change any of them.
 - **Contact shows dev.babicean@gmail.com for now.** hello@babicean.com would bounce until Email Routing exists. One line to switch.
 - **Fonts are self-hosted** (Fontsource): no third-party font requests.
 - **Scripts and styles never inline** (`inlineStylesheets: 'never'`, `assetsInlineLimit: 0`), so the CSP needs no `'unsafe-inline'`.
-- **Metadata separates with a middle dot** ("Brisbane · Australia"), enforced by `src/lib/meta.ts`.
+- **Metadata separates with a middle dot** ("Brisbane · Australia"), enforced by `src/lib/meta.ts`. Platforms are the exception: "iOS/Android".
 - **Footer: "Growth mindset" left, live Brisbane clock right.** The clock stays hidden if JavaScript is off.
 - **The last link you clicked keeps the accent colour** (`:focus`, plus a 3-line script so Safari matches Chrome).
 - **Project screenshots are real**, status bars painted out. The project page shows them side by side on desktop and as a swipe row on phones.

@@ -77,7 +77,7 @@ const loading = priority ? 'eager' : 'lazy';
 
     <div class="visual-foot">
       <span>{data.role}</span>
-      <span>{meta(data.platforms)}</span>
+      <span>{data.platforms.join('/')}</span>
     </div>
   </a>
 
@@ -88,15 +88,6 @@ const loading = priority ? 'eager' : 'lazy';
         {data.badge && <span class="badge">{data.badge}</span>}
       </div>
       <p>{data.summary}</p>
-      {
-        data.stack.length > 0 && (
-          <ul class="tags" aria-label={`${data.title} is built with`}>
-            {data.stack.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        )
-      }
     </div>
     <div class="project-side">
       <span class="eyebrow">{meta([data.year, data.kind])}</span>

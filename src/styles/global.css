@@ -20,7 +20,6 @@
   --accent: #315c48;
   --accent-tint: #e7eee7;
   --visual: #e8e9f0;
-  --tag: #e9ece7;
   --shadow: rgba(31, 39, 33, 0.1);
   --device: #292b2e;
   color-scheme: light;
@@ -65,7 +64,6 @@
   --accent: #abd0b5;
   --accent-tint: #263c2e;
   --visual: #222a2e;
-  --tag: #28332b;
   --shadow: rgba(0, 0, 0, 0.3);
   --device: #0d0f10;
   color-scheme: dark;
@@ -82,7 +80,6 @@
     --accent: #abd0b5;
     --accent-tint: #263c2e;
     --visual: #222a2e;
-    --tag: #28332b;
     --shadow: rgba(0, 0, 0, 0.3);
     --device: #0d0f10;
     color-scheme: dark;
@@ -253,23 +250,6 @@ button:focus-visible {
 
 .text-link:hover > span.ext {
   transform: translate(2px, -2px);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tags li {
-  padding: var(--s-1) var(--s-3);
-  border-radius: 3px;
-  background: var(--tag);
-  color: var(--muted);
-  font: 400 var(--t-label) / 1.5 var(--mono);
 }
 
 /* --- Header ------------------------------------------------------------------- */
